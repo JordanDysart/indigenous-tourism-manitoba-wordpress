@@ -123,8 +123,47 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
+		flex-wrap: wrap;
 		gap: 12px;
 		margin-bottom: 16px;
+	}
+
+	&__category,
+	.wp-block-post-terms {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 6px;
+
+		.wp-block-post-terms__separator {
+			display: none;
+		}
+
+		a {
+			display: inline-block;
+			padding: 4px 12px;
+			border-radius: 12px;
+			background-color: rgba(218, 82, 37, 0.1);
+			color: @color-orange;
+			font-family: @font-primary;
+			font-size: 0.75rem;
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.05em;
+			text-decoration: none;
+			transition: background-color 0.2s ease, color 0.2s ease;
+
+			&:hover {
+				background-color: @color-orange;
+				color: #ffffff;
+				text-decoration: none;
+			}
+
+			&:focus-visible {
+				outline: 2px solid @color-gold;
+				outline-offset: 2px;
+			}
+		}
 	}
 
 	&__date,

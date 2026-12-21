@@ -13,21 +13,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header();
 
-$cat_title = single_cat_title( '', false );
-$cat_desc  = category_description();
-?>
+$cat_title    = single_cat_title( '', false );
+$cat_desc     = category_description();
+$has_cat_desc = ! empty( $cat_desc );
+$hero_desc    = $has_cat_desc
+	? $cat_desc
+	: sprintf( __( 'Explore all updates, stories, and articles filed under %s.', 'kiwatinook' ), $cat_title );
 
-<header class="updates-hero" role="banner">
-	<div class="updates-hero__container wrap">
-		<span class="updates-hero__badge"><?php esc_html_e( 'Category Archive', 'kiwatinook' ); ?></span>
-		<h1 class="updates-hero__title"><?php echo esc_html( $cat_title ); ?></h1>
-		<?php if ( ! empty( $cat_desc ) ) : ?>
-			<div class="updates-hero__desc"><?php echo wp_kses_post( $cat_desc ); ?></div>
-		<?php else : ?>
-			<p class="updates-hero__desc"><?php echo esc_html( sprintf( __( 'Explore all updates, stories, and articles filed under %s.', 'kiwatinook' ), $cat_title ) ); ?></p>
-		<?php endif; ?>
-	</div>
-</header>
+get_template_part(
+	'template-parts/updates-hero',
+	null,
+	array(
+		'badge'               => __( 'Category Archive', 'kiwatinook' ),
+		'title'               => $cat_title,
+		'description'         => $hero_desc,
+		'description_is_html' => $has_cat_desc,
+	)
+);
+?>
 
 <div id="primary" class="content-area">
 	<main id="main" class="site-main updates-main">

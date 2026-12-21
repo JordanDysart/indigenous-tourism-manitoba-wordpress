@@ -13,6 +13,7 @@
 
 import { BASE_URL, createBrowser } from './config.js';
 import { execSync } from 'child_process';
+import { runUpdatesBannerE2ETest } from './test-updates-banner-e2e.js';
 
 async function runUpdatesE2ETest() {
   console.log('\n======================================================');
@@ -202,28 +203,43 @@ async function runUpdatesE2ETest() {
     report(filterBox.height >= 44, 'Filter button height meets WCAG 2.5.5 minimum 44px tap target', `${filterBox.height}px`);
 
     // -------------------------------------------------------------
-    // Test 7: Homepage Newsletter Highlight Section
+    // Test 7: Homepage Updates Highlight Section (Unfiltered)
     // -------------------------------------------------------------
-    console.log('\nStep 7: Inspecting Homepage Newsletter Highlight Section...');
+    console.log('\nStep 7: Inspecting Homepage Updates Highlight Section...');
     await page.goto(`${BASE_URL}/`, { waitUntil: 'domcontentloaded', timeout: 30000 });
 
     const highlightSection = await page.$('.newsletter-highlight-section');
-    report(!!highlightSection, 'Newsletter highlight section rendered on Homepage');
+    report(!!highlightSection, 'Updates highlight section rendered on Homepage');
 
     const highlightTitle = await page.$eval('.newsletter-highlight-title', el => el.textContent.trim()).catch(() => '');
-    report(highlightTitle.includes('Stories from Manitoba'), 'Newsletter highlight title rendered', highlightTitle);
+    report(highlightTitle.includes('Stories from Manitoba'), 'Updates highlight title rendered', highlightTitle);
+
+    const pillText = await page.$eval('.newsletter-featured-pill', el => el.textContent.trim()).catch(() => '');
+    report(pillText === 'Latest Update', 'Highlight pill generalized to "Latest Update"', pillText);
 
     const viewAllBtn = await page.$eval('.newsletter-highlight-buttons .btn--primary a', el => ({
       text: el.textContent.trim(),
       href: el.getAttribute('href')
     })).catch(() => ({ text: '', href: '' }));
-    report(viewAllBtn.text.includes('View All Newsletters') && viewAllBtn.href.includes('/category/newsletter/'), 'View All Newsletters CTA button points to /category/newsletter/', viewAllBtn.href);
+    report(
+      viewAllBtn.text.includes('View All Updates') &&
+      viewAllBtn.href.includes('/updates/') &&
+      !viewAllBtn.href.includes('/category/newsletter'),
+      'View All Updates CTA points to unfiltered /updates/ page (no newsletter filter)',
+      `${viewAllBtn.text} -> ${viewAllBtn.href}`
+    );
 
-    const featuredIssueTitle = await page.$eval('.newsletter-featured-card__title', el => el.textContent.trim()).catch(() => '');
-    report(featuredIssueTitle.includes('Winter 2025 Community Newsletter'), 'Featured card dynamically displays latest newsletter edition', featuredIssueTitle);
+    const featuredCardTitle = await page.$eval('.newsletter-featured-card__title', el => el.textContent.trim()).catch(() => '');
+    report(featuredCardTitle.length > 0 && !featuredCardTitle.includes('Coming Soon'), 'Featured card dynamically displays latest published post across all categories', featuredCardTitle);
 
-    const readIssueLink = await page.$eval('.newsletter-featured-card .wp-block-post-excerpt__more-link', el => el.getAttribute('href')).catch(() => '');
-    report(readIssueLink.includes('winter-2025'), 'Read Full Edition link points to issue single page', readIssueLink);
+    const dynamicCategoryBadge = await page.$eval('.newsletter-featured-card__category a, .newsletter-featured-card .wp-block-post-terms a', el => el.textContent.trim()).catch(() => '');
+    report(dynamicCategoryBadge.length > 0, 'Featured card displays dynamic category badge', dynamicCategoryBadge);
+
+    const readMoreLink = await page.$eval('.newsletter-featured-card .wp-block-post-excerpt__more-link', el => ({
+      text: el.textContent.trim(),
+      href: el.getAttribute('href')
+    })).catch(() => ({ text: '', href: '' }));
+    report(!!readMoreLink.href && readMoreLink.text === 'Read More', 'Read More link points to single post page', `${readMoreLink.text} -> ${readMoreLink.href}`);
 
   } catch (err) {
     console.error('Fatal error during test run:', err);
@@ -231,6 +247,10 @@ async function runUpdatesE2ETest() {
   } finally {
     await browser.close();
   }
+
+  const bannerResults = await runUpdatesBannerE2ETest();
+  passCount += bannerResults.passCount;
+  failCount += bannerResults.failCount;
 
   console.log('\n------------------------------------------------------');
   console.log(`📊 Updates E2E Summary: ${passCount} Passed, ${failCount} Failed`);

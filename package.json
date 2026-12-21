@@ -21,6 +21,8 @@
     "test:video": "node tools/test-video-popup.js",
     "test:newsletter": "node tools/test-newsletter-ui.js",
     "test:updates": "node tools/test-updates-e2e.js",
+    "test:updates-banner": "node tools/test-updates-banner-e2e.js",
+    "test:featured-updates": "node tools/test-featured-updates.js",
     "test:m2": "node tools/test-m2-pages.js",
     "test:e2e": "node tools/test-e2e-all.js",
     "compare:prod": "node tools/compare-production.js",

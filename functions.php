@@ -307,9 +307,19 @@ require get_template_directory() . '/inc/newsletter.php';
 require get_template_directory() . '/inc/newsletter-sync.php';
 
 /**
+ * Frontend Compatibility Layer for Saved Homepage Highlight Sections.
+ */
+require get_template_directory() . '/inc/updates-highlight-compat.php';
+
+/**
  * Modular Interim Event Space Booking Form for ITM Members.
  */
 require get_template_directory() . '/inc/member-space-booking-form.php';
+
+/**
+ * Updates & Category Archive Header Banner Controls and Helpers.
+ */
+require get_template_directory() . '/inc/updates-banner.php';
 
 function kiwatinook_theme_setup()
 {

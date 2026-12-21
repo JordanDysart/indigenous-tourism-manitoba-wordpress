@@ -6,12 +6,56 @@
 // =============================================================================
 
 .updates-hero {
+	position: relative;
+	overflow: hidden;
+	width: 100%;
+	box-sizing: border-box;
 	background: linear-gradient(135deg, @color-dark 0%, darken(@color-maroon, 5%) 100%);
 	color: #ffffff;
 	padding: 5rem 1.5rem 3.5rem;
 	text-align: center;
 
+	@media (max-width: @breakpoint-md) {
+		padding: 3.75rem 1.25rem 3rem;
+	}
+
+	&__media {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		pointer-events: none;
+	}
+
+	&__img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center;
+		display: block;
+	}
+
+	&__overlay {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		pointer-events: none;
+		opacity: 0;
+	}
+
+	&__accent {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		height: 5px;
+		z-index: 3;
+		pointer-events: none;
+		background: linear-gradient(90deg, @color-maroon 0%, @color-orange 50%, @color-gold 100%);
+	}
+
 	&__container {
+		position: relative;
+		z-index: 2;
 		max-width: @content-width-narrow;
 		margin: 0 auto;
 	}
@@ -47,6 +91,37 @@
 		color: rgba(255, 255, 255, 0.88);
 		max-width: 680px;
 		margin: 0 auto;
+
+		p {
+			margin: 0;
+		}
+
+		p + p {
+			margin-top: 0.75rem;
+		}
+	}
+
+	&--has-image {
+		.updates-hero__overlay {
+			opacity: 1;
+			background: linear-gradient(135deg, fade(@color-dark, 82%) 0%, fade(darken(@color-maroon, 5%), 76%) 100%);
+		}
+
+		.updates-hero__badge {
+			background-color: fade(@color-dark, 82%);
+			border: 1px solid fade(@color-gold, 45%);
+			padding: 0.35rem 0.9rem;
+			border-radius: @radius-pill;
+		}
+
+		.updates-hero__title {
+			text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+		}
+
+		.updates-hero__desc {
+			color: rgba(255, 255, 255, 0.94);
+			text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+		}
 	}
 }
 

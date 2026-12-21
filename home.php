@@ -12,15 +12,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 get_header();
-?>
 
-<header class="updates-hero" role="banner">
-	<div class="updates-hero__container wrap">
-		<span class="updates-hero__badge"><?php esc_html_e( 'Stay Informed', 'kiwatinook' ); ?></span>
-		<h1 class="updates-hero__title"><?php esc_html_e( 'Latest Updates & Stories', 'kiwatinook' ); ?></h1>
-		<p class="updates-hero__desc"><?php esc_html_e( 'Explore recent news mentions, community stories, and seasonal newsletters from Indigenous Tourism Manitoba.', 'kiwatinook' ); ?></p>
-	</div>
-</header>
+get_template_part(
+	'template-parts/updates-hero',
+	null,
+	array(
+		'badge'               => __( 'Stay Informed', 'kiwatinook' ),
+		'title'               => __( 'Latest Updates & Stories', 'kiwatinook' ),
+		'description'         => __( 'Explore recent news mentions, community stories, and seasonal newsletters from Indigenous Tourism Manitoba.', 'kiwatinook' ),
+		'description_is_html' => false,
+	)
+);
+?>
 
 <div id="primary" class="content-area">
 	<main id="main" class="site-main updates-main">
