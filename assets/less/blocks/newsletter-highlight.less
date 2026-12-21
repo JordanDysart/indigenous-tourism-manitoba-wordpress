@@ -16,17 +16,24 @@
 	}
 }
 
-.newsletter-highlight-grid {
+.newsletter-highlight-grid,
+.wp-block-columns.newsletter-highlight-grid {
 	display: grid;
 	grid-template-columns: 1fr;
 	gap: 40px;
-	align-items: center;
+	align-items: center !important;
 	max-width: @content-width;
 	margin: 0 auto;
 
 	@media (min-width: @breakpoint-lg) {
 		grid-template-columns: 1.1fr 1fr;
 		gap: 60px;
+	}
+
+	> .wp-block-column {
+		min-width: 0;
+		width: 100%;
+		margin: 0;
 	}
 }
 
@@ -39,7 +46,7 @@
 		text-transform: uppercase;
 		letter-spacing: 0.1em;
 		color: @color-gold;
-		margin-bottom: 0.5rem;
+		margin: 0 0 0.5rem;
 	}
 
 	.newsletter-highlight-title {
@@ -71,7 +78,7 @@
 	position: relative;
 
 	.newsletter-highlight-badge-wrap {
-		margin-bottom: 12px;
+		margin: 0 0 12px;
 	}
 
 	.newsletter-featured-pill {
@@ -86,6 +93,7 @@
 		font-weight: 700;
 		text-transform: uppercase;
 		letter-spacing: 0.06em;
+		margin: 0;
 	}
 
 	.newsletter-highlight-template {
@@ -247,5 +255,9 @@
 		padding: 40px 24px;
 		background: #fdfdfd;
 		border-style: dashed;
+
+		p {
+			margin: 0;
+		}
 	}
 }
